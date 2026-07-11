@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a6161c">
+  <meta name="description" content="Slegers-Marivoet & C° — verwarmingsinstallateur sinds 1929. Persoonlijk advies, degelijke uitvoering en service na plaatsing.">
+  <title>Slegers-Marivoet & C° — Warmte met ervaring sinds 1929</title>
+  <style>
+    :root{
+      --red:#a6161c;
+      --red-deep:#671014;
+      --red-dark:#32090c;
+      --yellow:#ffd21a;
+      --cream:#f5f0e6;
+      --white:#ffffff;
+      --ink:#171310;
+      --muted:rgba(255,255,255,.70);
+      --line:rgba(255,255,255,.18);
+      --shadow:0 38px 90px rgba(34,4,8,.34);
+      --ease:cubic-bezier(.2,.78,.2,1);
+      --display:"Arial Narrow","Helvetica Neue Condensed","Roboto Condensed",Impact,sans-serif;
+      --sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    }
+
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:var(--red-dark)}
+    body{margin:0;min-width:320px;background:var(--red-dark);color:var(--white);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    body.is-loading{overflow:hidden}
+    a,button{color:inherit}
+    button{font:inherit}
+    img{display:block;max-width:100%}
+    ::selection{background:var(--yellow);color:var(--ink)}
+
+    .hero{
+      position:relative;
+      isolation:isolate;
+      min-height:820px;
+      height:100svh;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 78% 20%,rgba(255,210,26,.11),transparent 24%),
+        linear-gradient(118deg,var(--red-deep) 0%,var(--red) 48%,#bc1b21 100%);
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-4;
+      opacity:.13;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+      mix-blend-mode:soft-light;
+      pointer-events:none;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-3;
+      pointer-events:none;
+      background:
+        linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+      background-size:clamp(54px,5.5vw,92px) clamp(54px,5.5vw,92px);
+      mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.68) 56%,transparent 94%);
+    }
+
+    .hero__orb{
+      position:absolute;
+      z-index:-2;
+      width:min(55vw,850px);
+      aspect-ratio:1;
+      right:-15vw;
+      top:-35%;
+      border-radius:50%;
+      border:1px solid rgba(255,210,26,.28);
+      box-shadow:inset 0 0 120px rgba(255,210,26,.08),0 0 120px rgba(255,210,26,.06);
+      pointer-events:none;
+    }
+
+    .hero__orb::before,.hero__orb::after{
+      content:"";
+      position:absolute;
+      border-radius:inherit;
+      border:1px solid rgba(255,255,255,.13);
+    }
+    .hero__orb::before{inset:9%}
+    .hero__orb::after{inset:21%;border-color:rgba(255,210,26,.18)}
+
+    .hero__year{
+      position:absolute;
+      z-index:-1;
+      right:-.03em;
+      top:46%;
+      transform:translateY(-50%);
+      font-family:var(--display);
+      font-size:clamp(210px,26vw,500px);
+      font-weight:900;
+      line-height:.72;
+      letter-spacing:-.07em;
+      color:transparent;
+      -webkit-text-stroke:1px rgba(255,255,255,.11);
+      white-space:nowrap;
+      user-select:none;
+      pointer-events:none;
+    }
+
+    .hero__heat{
+      position:absolute;
+      z-index:1;
+      right:-4%;
+      top:5%;
+      width:min(52vw,790px);
+      height:auto;
+      pointer-events:none;
+      opacity:.9;
+      overflow:visible;
+    }
+    .hero__heat path{fill:none;stroke:var(--yellow);stroke-width:1.15;stroke-linecap:round;opacity:.56;vector-effect:non-scaling-stroke}
+    .hero__heat path:nth-child(2){opacity:.26}
+    .hero__heat path:nth-child(3){opacity:.14}
+
+    .hero__shell{
+      position:relative;
+      width:min(1540px,calc(100% - 88px));
+      height:100%;
+      margin:0 auto;
+      padding:max(26px,env(safe-area-inset-top)) 0 max(28px,env(safe-area-inset-bottom));
+      display:grid;
+      grid-template-rows:auto 1fr auto;
+    }
+
+    .hero__nav{
+      display:grid;
+      grid-template-columns:minmax(280px,530px) 1fr auto;
+      align-items:center;
+      gap:34px;
+      min-height:74px;
+      border-bottom:1px solid var(--line);
+    }
+
+    .brand{display:block;width:min(100%,500px);line-height:0;overflow:hidden}
+    .brand img{width:100%;height:auto}
+
+    .navlinks{display:flex;align-items:center;justify-content:center;gap:clamp(18px,2.3vw,38px)}
+    .navlinks a{position:relative;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.76);transition:color .25s var(--ease)}
+    .navlinks a::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+    .navlinks a:hover{color:#fff}
+    .navlinks a:hover::after{transform:scaleX(1);transform-origin:left}
+
+    .nav-cta{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:44px;
+      padding:0 18px;
+      border:1px solid rgba(255,255,255,.35);
+      border-radius:999px;
+      text-decoration:none;
+      font-size:12px;
+      font-weight:850;
+      letter-spacing:.11em;
+      text-transform:uppercase;
+      background:rgba(255,255,255,.07);
+      backdrop-filter:blur(12px);
+      transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease);
+    }
+    .nav-cta:hover{background:#fff;color:var(--red-deep);transform:translateY(-2px)}
+
+    .hero__grid{
+      min-height:0;
+      display:grid;
+      grid-template-columns:minmax(0,.96fr) minmax(430px,.82fr);
+      gap:clamp(36px,6vw,105px);
+      align-items:center;
+      padding:clamp(44px,6vh,88px) 0 34px;
+    }
+
+    .hero__copy{position:relative;z-index:3;max-width:830px}
+
+    .eyebrow{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin:0 0 22px;
+      font-size:12px;
+      font-weight:850;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      color:var(--yellow);
+    }
+    .eyebrow__pulse{width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 0 rgba(255,210,26,.4);animation:pulse 2.4s infinite}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,210,26,.42)}70%,100%{box-shadow:0 0 0 12px rgba(255,210,26,0)}}
+
+    .hero__title{
+      max-width:880px;
+      margin:0;
+      font-family:var(--display);
+      font-size:clamp(67px,7.45vw,132px);
+      font-weight:900;
+      line-height:.82;
+      letter-spacing:-.043em;
+      text-transform:uppercase;
+      text-wrap:balance;
+    }
+    .hero__title-line{display:block;overflow:hidden;padding-bottom:.10em;margin-bottom:-.10em}
+    .hero__title-line>span{display:block;will-change:transform}
+    .hero__title .outline{color:transparent;-webkit-text-stroke:1.3px rgba(255,255,255,.92)}
+    .hero__title .highlight{display:inline-block;position:relative;color:var(--yellow);font-style:normal}
+    .hero__title .highlight::after{content:"";position:absolute;left:.02em;right:-.01em;bottom:.08em;height:.07em;background:currentColor;transform-origin:left}
+
+    .hero__lead{
+      max-width:650px;
+      margin:28px 0 0;
+      font-size:clamp(16px,1.25vw,20px);
+      line-height:1.64;
+      color:rgba(255,255,255,.82);
+      text-wrap:pretty;
+    }
+
+    .hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:34px}
+    .btn{
+      --x:0px;--y:0px;
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:14px;
+      min-height:58px;
+      padding:0 23px;
+      border:1px solid transparent;
+      border-radius:999px;
+      text-decoration:none;
+      font-size:14px;
+      font-weight:850;
+      transform:translate(var(--x),var(--y));
+      transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease);
+      will-change:transform;
+    }
+    .btn--primary{background:var(--yellow);color:var(--ink);box-shadow:0 16px 40px rgba(73,36,0,.20)}
+    .btn--primary:hover{box-shadow:0 20px 50px rgba(49,17,0,.30)}
+    .btn--secondary{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.06);backdrop-filter:blur(12px)}
+    .btn--secondary:hover{background:#fff;color:var(--red-deep);border-color:#fff}
+    .btn__icon{width:20px;height:20px;flex:0 0 auto;transition:transform .25s var(--ease)}
+    .btn:hover .btn__icon{transform:translateX(4px)}
+
+    .hero__proof{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:0;
+      max-width:700px;
+      margin-top:43px;
+      padding-top:22px;
+      border-top:1px solid var(--line);
+    }
+    .proof{min-width:0;padding-right:20px}
+    .proof+.proof{padding-left:20px;border-left:1px solid var(--line)}
+    .proof strong{display:block;margin-bottom:5px;font-family:var(--display);font-size:clamp(24px,2vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1;color:#fff}
+    .proof span{display:block;font-size:10px;font-weight:800;line-height:1.45;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.58)}
+
+    .visual{
+      position:relative;
+      width:min(100%,690px);
+      aspect-ratio:1.02/.98;
+      justify-self:end;
+      perspective:1100px;
+      transform-style:preserve-3d;
+      z-index:2;
+    }
+
+    .visual__shadow{
+      position:absolute;
+      left:12%;right:7%;bottom:-4%;height:19%;
+      background:rgba(28,2,5,.30);
+      filter:blur(40px);
+      border-radius:50%;
+      transform:rotate(-6deg);
+      pointer-events:none;
+    }
+
+    .visual__back-card{
+      position:absolute;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:var(--shadow);
+      background:#6d1216;
+    }
+    .visual__back-card img{width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.04)}
+    .visual__back-card::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(166,22,28,.06),rgba(50,9,12,.42))}
+    .visual__back-card--one{width:52%;height:52%;left:1%;top:3%;transform:rotate(-8deg)}
+    .visual__back-card--two{width:44%;height:44%;right:0;bottom:4%;transform:rotate(8deg)}
+
+    .visual__frame{
+      position:absolute;
+      left:17%;
+      top:8%;
+      width:69%;
+      height:79%;
+      overflow:hidden;
+      background:#641015;
+      border:1px solid rgba(255,255,255,.3);
+      box-shadow:var(--shadow);
+      transform:rotate(-2.6deg);
+      clip-path:polygon(0 0,100% 0,100% 88%,88% 100%,0 100%);
+    }
+    .visual__frame::before{content:"";position:absolute;inset:12px;z-index:4;border:1px solid rgba(255,255,255,.28);clip-path:inherit;pointer-events:none}
+    .visual__frame::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(20,3,4,.02) 35%,rgba(30,3,5,.74) 100%);pointer-events:none}
+
+    .visual__slides,.visual__slide{position:absolute;inset:0}
+    .visual__slide{opacity:0;visibility:hidden;overflow:hidden}
+    .visual__slide.is-active{opacity:1;visibility:visible}
+    .visual__slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);will-change:transform,clip-path}
+    .visual__slide:nth-child(1) img{object-position:58% center}
+    .visual__slide:nth-child(2) img{object-position:62% center}
+    .visual__slide:nth-child(3) img{object-position:52% center}
+    .visual__slide:nth-child(4) img{object-position:50% center}
+
+    .visual__top-label{
+      position:absolute;
+      z-index:6;
+      left:28px;
+      top:27px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 13px;
+      background:rgba(40,5,7,.44);
+      border:1px solid rgba(255,255,255,.22);
+      border-radius:999px;
+      backdrop-filter:blur(10px);
+      font-size:9px;
+      font-weight:850;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+    }
+    .visual__top-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--yellow)}
+
+    .visual__caption{
+      position:absolute;
+      z-index:6;
+      left:28px;
+      right:28px;
+      bottom:27px;
+      display:grid;
+      grid-template-columns:auto 1fr;
+      align-items:end;
+      gap:17px;
+    }
+    .visual__number{font-family:var(--display);font-size:46px;font-weight:900;line-height:.8;color:var(--yellow);font-variant-numeric:tabular-nums}
+    .visual__caption-copy strong{display:block;font-size:13px;font-weight:850;line-height:1.3;text-transform:uppercase;letter-spacing:.08em}
+    .visual__caption-copy span{display:block;margin-top:4px;font-size:11px;line-height:1.45;color:rgba(255,255,255,.68)}
+
+    .seal{
+      position:absolute;
+      z-index:8;
+      right:2%;
+      top:1%;
+      width:clamp(112px,10vw,148px);
+      aspect-ratio:1;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:var(--yellow);
+      color:var(--ink);
+      box-shadow:0 25px 60px rgba(41,8,0,.28);
+      transform:rotate(7deg);
+    }
+    .seal::before{content:"";position:absolute;inset:8px;border:1px solid rgba(23,19,16,.22);border-radius:inherit}
+    .seal__ring{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);animation:spin 18s linear infinite}
+    .seal__ring text{font-size:8.2px;font-weight:900;letter-spacing:2.2px;text-transform:uppercase;fill:var(--ink)}
+    .seal__center{text-align:center;position:relative;z-index:2}
+    .seal__center strong{display:block;font-family:var(--display);font-size:28px;font-weight:900;line-height:.85}
+    .seal__center span{display:block;margin-top:5px;font-size:7.5px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .visual__rail{
+      position:absolute;
+      z-index:9;
+      left:4%;
+      bottom:2%;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:9px;
+      border-radius:999px;
+      background:rgba(45,5,8,.74);
+      border:1px solid rgba(255,255,255,.18);
+      backdrop-filter:blur(14px);
+      box-shadow:0 18px 45px rgba(26,2,4,.25);
+    }
+    .visual__dot{position:relative;width:38px;height:38px;padding:0;border:0;border-radius:50%;overflow:hidden;background:#4e0a0e;cursor:pointer;opacity:.5;transition:opacity .25s var(--ease),transform .25s var(--ease)}
+    .visual__dot img{width:100%;height:100%;object-fit:cover}
+    .visual__dot::after{content:"";position:absolute;inset:0;border:2px solid transparent;border-radius:inherit;transition:border-color .25s var(--ease)}
+    .visual__dot:hover{opacity:.9;transform:translateY(-2px)}
+    .visual__dot.is-active{opacity:1}
+    .visual__dot.is-active::after{border-color:var(--yellow)}
+
+    .visual__progress{
+      position:absolute;
+      z-index:9;
+      right:2%;
+      bottom:23%;
+      width:2px;
+      height:116px;
+      background:rgba(255,255,255,.2);
+      overflow:hidden;
+    }
+    .visual__progress-bar{width:100%;height:100%;background:var(--yellow);transform:scaleY(0);transform-origin:top}
+
+    .hero__footer{
+      min-height:64px;
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
+      align-items:center;
+      gap:28px;
+      border-top:1px solid var(--line);
+      color:rgba(255,255,255,.63);
+    }
+    .hero__services{display:flex;align-items:center;gap:clamp(16px,2vw,32px);font-size:10px;font-weight:820;letter-spacing:.12em;text-transform:uppercase}
+    .hero__services span{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+    .hero__services span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--yellow)}
+    .hero__established{justify-self:center;font-family:var(--display);font-size:17px;font-weight:900;letter-spacing:.12em;color:#fff}
+    .hero__scroll{justify-self:end;display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-size:10px;font-weight:820;letter-spacing:.14em;text-transform:uppercase}
+    .hero__scroll-icon{position:relative;width:34px;height:34px;border:1px solid rgba(255,255,255,.26);border-radius:50%}
+    .hero__scroll-icon::before{content:"";position:absolute;left:50%;top:8px;width:1px;height:10px;background:var(--yellow);animation:scrollLine 1.7s ease-in-out infinite}
+    .hero__scroll-icon::after{content:"";position:absolute;left:50%;bottom:8px;width:6px;height:6px;border-right:1px solid #fff;border-bottom:1px solid #fff;transform:translateX(-50%) rotate(45deg)}
+    @keyframes scrollLine{0%{transform:translate(-50%,-2px);opacity:.1}45%{opacity:1}100%{transform:translate(-50%,7px);opacity:0}}
+
+    .hero-loader{
+      position:fixed;
+      inset:0;
+      z-index:100;
+      display:grid;
+      place-items:center;
+      background:var(--cream);
+      color:var(--red);
+      overflow:hidden;
+    }
+    .hero-loader::before,.hero-loader::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:rgba(166,22,28,.16)}
+    .hero-loader::before{left:33.333%}.hero-loader::after{right:33.333%}
+    .loader__inner{text-align:center}
+    .loader__label{display:block;margin-bottom:10px;font-size:10px;font-weight:900;letter-spacing:.28em;text-transform:uppercase}
+    .loader__year{display:flex;overflow:hidden;font-family:var(--display);font-size:clamp(90px,14vw,210px);font-weight:900;line-height:.76;letter-spacing:-.06em}
+    .loader__year span{display:block}
+    .loader__line{width:min(380px,60vw);height:2px;margin:28px auto 0;background:rgba(166,22,28,.18);overflow:hidden}
+    .loader__line span{display:block;width:100%;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+
+    .focus-visible:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+    @media(max-width:1180px){
+      .hero__shell{width:min(1200px,calc(100% - 54px))}
+      .hero__nav{grid-template-columns:minmax(270px,450px) 1fr auto;gap:22px}
+      .navlinks{gap:18px}.navlinks a{font-size:10px}
+      .hero__grid{grid-template-columns:minmax(0,1fr) minmax(390px,.82fr);gap:34px}
+      .hero__title{font-size:clamp(64px,8vw,105px)}
+      .visual{max-width:610px}
+      .hero__year{font-size:clamp(220px,27vw,400px)}
+    }
+
+    @media(max-width:920px){
+      .hero{height:auto;min-height:100svh}
+      .hero::after{mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.65) 70%,transparent 100%)}
+      .hero__orb{width:95vw;right:-42vw;top:-10%}
+      .hero__year{top:60%;right:-.08em;font-size:52vw;opacity:.9}
+      .hero__heat{top:35%;right:-24%;width:94vw}
+      .hero__shell{width:min(760px,calc(100% - 40px));min-height:100svh}
+      .hero__nav{grid-template-columns:1fr auto;min-height:66px}
+      .navlinks{display:none}.nav-cta{font-size:10px;padding:0 15px;min-height:40px}
+      .brand{width:min(440px,100%)}
+      .hero__grid{grid-template-columns:1fr;gap:38px;align-items:start;padding:48px 0 42px}
+      .hero__copy{max-width:760px}
+      .hero__title{font-size:clamp(64px,12.2vw,100px)}
+      .hero__lead{max-width:680px}
+      .visual{justify-self:center;width:min(88vw,620px);margin-top:5px}
+      .hero__footer{grid-template-columns:1fr auto;min-height:76px}
+      .hero__services{gap:18px;overflow:hidden}.hero__services span:nth-child(3){display:none}
+      .hero__established{display:none}
+    }
+
+    @media(max-width:600px){
+      .hero__shell{width:calc(100% - 28px);padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}
+      .hero__nav{min-height:58px;gap:12px}.brand{width:min(100%,330px)}.nav-cta{display:none}
+      .hero__grid{padding:36px 0 30px;gap:34px}
+      .eyebrow{font-size:9.5px;letter-spacing:.16em;margin-bottom:17px}
+      .hero__title{font-size:clamp(50px,15.6vw,74px);line-height:.85}
+      .hero__title .outline{-webkit-text-stroke:1px rgba(255,255,255,.9)}
+      .hero__lead{margin-top:21px;font-size:15px;line-height:1.55}
+      .hero__actions{display:grid;grid-template-columns:1fr;margin-top:25px}.btn{width:100%;min-height:54px}
+      .hero__proof{margin-top:29px;padding-top:18px;grid-template-columns:repeat(3,1fr)}
+      .proof{padding-right:10px}.proof+.proof{padding-left:10px}.proof strong{font-size:23px}.proof span{font-size:7.5px;letter-spacing:.1em}
+      .visual{width:100%;aspect-ratio:1/.92}
+      .visual__back-card--one{width:48%;height:46%;left:0;top:2%}
+      .visual__back-card--two{width:42%;height:40%;right:0;bottom:1%}
+      .visual__frame{left:13%;top:8%;width:74%;height:78%}
+      .visual__frame::before{inset:8px}
+      .visual__top-label{left:18px;top:17px;padding:8px 10px;font-size:7.5px}
+      .visual__caption{left:18px;right:18px;bottom:18px;gap:12px}.visual__number{font-size:36px}.visual__caption-copy strong{font-size:10px}.visual__caption-copy span{font-size:9px}
+      .seal{width:98px;right:-1%;top:0}.seal__center strong{font-size:22px}.seal__center span{font-size:6.4px}.seal__ring text{font-size:7px}
+      .visual__rail{left:2%;bottom:0;padding:7px;gap:6px}.visual__dot{width:31px;height:31px}
+      .visual__progress{right:1%;bottom:24%;height:82px}
+      .hero__footer{min-height:66px;gap:12px}.hero__services{gap:12px;font-size:8px;letter-spacing:.09em}.hero__services span:nth-child(2){display:none}
+      .hero__scroll{font-size:8px;gap:8px}.hero__scroll-icon{width:30px;height:30px}
+    }
+
+    @media(max-width:370px){
+      .hero__title{font-size:49px}
+      .hero__proof{grid-template-columns:1fr 1fr}.proof:nth-child(3){display:none}
+      .visual{aspect-ratio:.96/1}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      .hero-loader{display:none}
+    }
+  </style>
+</head>
+<body class="is-loading">
+  <div class="hero-loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__label">Vakmanschap in verwarming</span>
+      <div class="loader__year"><span>1</span><span>9</span><span>2</span><span>9</span></div>
+      <div class="loader__line"><span></span></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__orb" aria-hidden="true"></div>
+      <div class="hero__year" aria-hidden="true">1929</div>
+
+      <svg class="hero__heat" viewBox="0 0 760 430" aria-hidden="true">
+        <path d="M24 349C171 311 149 186 295 151C452 114 472 235 632 180C691 160 727 112 760 54"/>
+        <path d="M-8 395C153 344 153 226 310 199C470 171 507 276 667 209C711 191 742 158 773 112"/>
+        <path d="M64 418C206 372 217 293 354 268C503 242 562 321 711 258C742 245 765 228 786 204"/>
+      </svg>
+
+      <div class="hero__shell">
+        <header class="hero__nav">
+          <a class="brand" href="#" aria-label="Slegers-Marivoet & C° — home">
+            <img src="assets/logo-slegers-marivoet.png" alt="Slegers-Marivoet & C° — Verwarmingsbedrijf" fetchpriority="high">
+          </a>
+
+          <nav class="navlinks" aria-label="Hoofdnavigatie">
+            <a href="#diensten">Diensten</a>
+            <a href="#werkwijze">Werkwijze</a>
+            <a href="#over-ons">Sinds 1929</a>
+            <a href="#service">Service</a>
+          </nav>
+
+          <a class="nav-cta magnetic" href="#contact">Contact opnemen</a>
+        </header>
+
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow"><span class="eyebrow__pulse" aria-hidden="true"></span>Al sinds 1929 thuis in verwarming</p>
+
+            <h1 class="hero__title" id="hero-title">
+              <span class="hero__title-line"><span>Warmte met</span></span>
+              <span class="hero__title-line"><span class="outline">een verleden.</span></span>
+              <span class="hero__title-line"><span>Techniek voor <em class="highlight">morgen.</em></span></span>
+            </h1>
+
+            <p class="hero__lead">Geen standaardoplossing, maar een installatie die klopt met uw woning. Van radiatoren en vloerverwarming tot warmtepompen: eerst kijken, dan helder adviseren.</p>
+
+            <div class="hero__actions">
+              <a class="btn btn--primary magnetic" href="#contact">Bespreek uw project
+                <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn btn--secondary magnetic" href="#werkwijze">Ontdek onze aanpak</a>
+            </div>
+
+            <div class="hero__proof" aria-label="Kerngegevens">
+              <div class="proof"><strong>1929</strong><span>Opgericht in Borsbeek</span></div>
+              <div class="proof"><strong>G1 · G2</strong><span>Erkend vakmanschap</span></div>
+              <div class="proof"><strong>360°</strong><span>Plaatsing en service</span></div>
+            </div>
+          </div>
+
+          <div class="visual" aria-label="Historische beelden van Slegers-Marivoet & C°">
+            <div class="visual__shadow" aria-hidden="true"></div>
+
+            <figure class="visual__back-card visual__back-card--one" aria-hidden="true">
+              <img src="assets/hero-workshop.jpg" alt="" loading="eager" decoding="async">
+            </figure>
+            <figure class="visual__back-card visual__back-card--two" aria-hidden="true">
+              <img src="assets/hero-garage.jpg" alt="" loading="eager" decoding="async">
+            </figure>
+
+            <div class="visual__frame">
+              <div class="visual__slides">
+                <div class="visual__slide is-active"><img src="assets/hero-fleet.jpg" alt="Bedrijfswagens van Slegers-Marivoet" fetchpriority="high" decoding="async"></div>
+                <div class="visual__slide"><img src="assets/hero-garage.jpg" alt="Bestelwagen aan de werkplaats" loading="lazy" decoding="async"></div>
+                <div class="visual__slide"><img src="assets/hero-van.jpg" alt="Historische bestelwagen van Slegers-Marivoet" loading="lazy" decoding="async"></div>
+                <div class="visual__slide"><img src="assets/hero-workshop.jpg" alt="Vestiging van Slegers-Marivoet" loading="lazy" decoding="async"></div>
+              </div>
+
+              <span class="visual__top-label">Verwarming · techniek · service</span>
+
+              <div class="visual__caption" aria-live="polite">
+                <span class="visual__number">01</span>
+                <div class="visual__caption-copy">
+                  <strong>Sinds 1929 onderweg</strong>
+                  <span>Ervaring die meegroeide met elke generatie verwarmingstechniek.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="seal" aria-hidden="true">
+              <svg class="seal__ring" viewBox="0 0 100 100">
+                <defs><path id="sealPath" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
+                <text><textPath href="#sealPath" startOffset="0%">SLEGERS-MARIVOET · VAKMANSCHAP · SERVICE · </textPath></text>
+              </svg>
+              <div class="seal__center"><strong>95+</strong><span>jaar ervaring</span></div>
+            </div>
+
+            <div class="visual__rail" aria-label="Kies een beeld">
+              <button class="visual__dot is-active" type="button" data-index="0" aria-label="Toon beeld 1" aria-current="true"><img src="assets/hero-fleet.jpg" alt=""></button>
+              <button class="visual__dot" type="button" data-index="1" aria-label="Toon beeld 2"><img src="assets/hero-garage.jpg" alt=""></button>
+              <button class="visual__dot" type="button" data-index="2" aria-label="Toon beeld 3"><img src="assets/hero-van.jpg" alt=""></button>
+              <button class="visual__dot" type="button" data-index="3" aria-label="Toon beeld 4"><img src="assets/hero-workshop.jpg" alt=""></button>
+            </div>
+
+            <div class="visual__progress" aria-hidden="true"><div class="visual__progress-bar"></div></div>
+          </div>
+        </div>
+
+        <footer class="hero__footer">
+          <div class="hero__services" aria-label="Diensten">
+            <span>Centrale verwarming</span>
+            <span>Vloerverwarming</span>
+            <span>Warmtepompen</span>
+          </div>
+          <span class="hero__established">EST. 1929</span>
+          <a class="hero__scroll" href="#werkwijze">Ontdek meer<span class="hero__scroll-icon" aria-hidden="true"></span></a>
+        </footer>
+      </div>
+    </section>
+
+    <div id="diensten" hidden></div>
+    <div id="werkwijze" hidden></div>
+    <div id="over-ons" hidden></div>
+    <div id="service" hidden></div>
+    <div id="contact" hidden></div>
+  </main>
+
+  <noscript><style>.hero-loader{display:none!important}body{overflow:auto!important}</style><div style="position:fixed;inset:auto 14px 14px;z-index:120;padding:12px 15px;background:#fff;color:#671014;font:700 13px/1.4 system-ui">JavaScript is uitgeschakeld. De hero blijft bruikbaar, maar de GSAP-animaties werken niet.</div></noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
